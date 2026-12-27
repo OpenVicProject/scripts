@@ -31,12 +31,15 @@ macro(openvic_setup_base_flags)
         # Third-party deps declare old cmake_minimum_required versions; give
         # them modern policy behavior (option() and set(CACHE) honor normal
         # variables, MSVC runtime via CMAKE_MSVC_RUNTIME_LIBRARY, and accept
-        # minimums older than CMake 4 supports).
+        # minimums older than CMake 4 supports). 3.10 rather than 3.5 also
+        # silences the "Compatibility with CMake < 3.10 will be removed"
+        # deprecation warnings those old minimums emit (a no-op on CMake
+        # versions that don't define the variable).
         set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
         set(CMAKE_POLICY_DEFAULT_CMP0091 NEW)
         set(CMAKE_POLICY_DEFAULT_CMP0126 NEW)
         if(NOT DEFINED CMAKE_POLICY_VERSION_MINIMUM)
-            set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
+            set(CMAKE_POLICY_VERSION_MINIMUM 3.10)
         endif()
 
         set(CMAKE_CXX_STANDARD 20)
